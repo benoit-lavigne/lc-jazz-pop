@@ -3,8 +3,9 @@
 Site du comité de parents du programme Jazz Pop de l'école secondaire Le Carrefour, à Varennes. Projet à approuver par l'école avant la mise en ligne.
 
 - `logo/` : logo officiel (instruments blancs pour fond foncé, noirs pour fond pâle).
-- `demo/` : page d'accueil de démonstration. Modifier `corps.html`, `style.css` ou `script.js`, puis assembler :
+- `demo/` : première page d'accueil, style non retenu. Modifier `corps.html`, `style.css` ou `script.js`, puis assembler :
   `cd demo && python3 assembler.py ../logo/LogoFondTransparent_InstrumentsNoirs.svg`
+- `propositions/` : deux propositions de style (A « Montez le son », B « Ça va swinguer »). Assembler avec `sh propositions/construire.sh`.
 - `theme/` : à venir, thème WordPress par blocs.
 
-Titres et textes : police Archivo (licence libre OFL).
+Polices : Archivo, Outfit et Shrikhand (licence libre OFL).
