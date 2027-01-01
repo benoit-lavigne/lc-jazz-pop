@@ -67,8 +67,11 @@ const calme = matchMedia('(prefers-reduced-motion: reduce)');
   return gratter;
   };
   const grattes = [q('.hero'), q('.fin')].map(monter);
-  son.addEventListener('click', () => { audio ??= new AudioContext(); son.classList.add('actif'); grattes[0](); });
-  q('.muet').addEventListener('click', () => { audio?.close(); audio = null; son.classList.remove('actif'); son.focus(); });
+  son.addEventListener('click', () => {
+    if (audio) { audio.close(); audio = null; } else { audio = new AudioContext(); grattes[0](); document.dispatchEvent(new Event('cordes')); }
+    son.classList.toggle('actif', !!audio);
+  });
+  document.addEventListener('visite', () => setTimeout(grattes[0], 700));
   setTimeout(grattes[0], 700);
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { grattes[1](); o.disconnect(); } }, { threshold: 0.3 }).observe(q('.fin'));
 }
@@ -93,26 +96,26 @@ const calme = matchMedia('(prefers-reduced-motion: reduce)');
   // Titre : une autre phrase à chaque visite, aussi grosse que l'écran le permet
   const h1 = q('h1'), lignes = qa('h1 .l>span');
   const phrases = [['Ça va', 'jazzer'], ['Montez', 'le son'], ['Ça joue', 'fort'], ['Nés pour', 'jouer'], ['On joue', 'pour vrai'], ['Toute', 'une gang'], ['LC', 'Jazz Pop']];
-  // On suit la liste à partir de la dernière phrase vue ; sans mémoire du navigateur, on tire au hasard
-  let n = Math.floor(Math.random() * phrases.length);
-  try {
-    const vue = localStorage.getItem('phrase');
-    if (vue !== null) n = (Number(vue) + 1) % phrases.length || 0;
-    localStorage.setItem('phrase', n);
-  } catch {}
-  lignes.forEach((l, i) => { l.textContent = phrases[n][i]; });
+  // Au hasard, mais jamais la même phrase deux fois de suite (le navigateur retient la dernière)
+  let n = -1;
+  try { n = Number(localStorage.getItem('phrase') ?? -1); } catch {}
+  const choisir = () => {
+    const autres = phrases.map((_, i) => i).filter((i) => i !== n);
+    n = autres[Math.floor(Math.random() * autres.length)];
+    try { localStorage.setItem('phrase', n); } catch {}
+    lignes.forEach((l, i) => { l.textContent = phrases[n][i]; });
+  };
+  const rejouer = (e) => { e.style.animation = 'none'; e.getBoundingClientRect(); e.style.animation = ''; };
+  choisir();
   const ajuster = () => {
     h1.style.fontSize = h1.style.minHeight = '';
     h1.style.minHeight = `${h1.offsetHeight}px`; // même hauteur pour toutes les phrases
     const t = parseFloat(getComputedStyle(h1).fontSize), large = Math.max(lignes[0].offsetWidth, lignes[1].offsetWidth + 0.3 * t);
     if (large > h1.clientWidth) h1.style.fontSize = `${t * h1.clientWidth / large}px`;
   };
-  // Chaque fois qu'on joue des cordes, la phrase change
-  q('.son').addEventListener('click', () => {
-    n = (n + 1) % phrases.length;
-    try { localStorage.setItem('phrase', n); } catch {}
-    lignes.forEach((l, i) => { l.textContent = phrases[n][i]; l.style.animation = 'none'; l.offsetWidth; l.style.animation = ''; });
-    ajuster();
-  });
+  const changer = () => { choisir(); ajuster(); lignes.forEach(rejouer); };
+  document.addEventListener('cordes', changer);
+  // Bouton réservé à la démonstration : refait l'arrivée sur la page. À retirer du vrai site.
+  q('.visite').addEventListener('click', () => { changer(); rejouer(q('.trace')); document.dispatchEvent(new Event('visite')); });
   addEventListener('resize', ajuster); document.fonts.ready.then(ajuster); ajuster();
 }

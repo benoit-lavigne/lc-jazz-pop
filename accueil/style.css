@@ -45,7 +45,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;p
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{transition:none!important}}
 @keyframes monter{
-from{transform:translateY(110%) rotate(5deg)}}
+from{transform:translateY(190%) rotate(5deg)}}
 h1,h2,.bandes strong,.apropos b,.palmares b,.palmares em{font-family:Archivo,"Arial Narrow",Impact,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
 .hero{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:96px var(--marge) 34px;overflow:hidden;background:var(--noir);isolation:isolate}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2;touch-action:pan-y}
@@ -268,8 +268,7 @@ h1{font-size:min(28vw,36svh)}.l1{padding-top:.24em;margin-top:-.18em}
 @media(max-width:780px){.bandes summary>span{font-size:min(1.125rem,4.5vw)}}
 @media(max-width:350px){.bandes strong{font-size:10vw}}
 
-/* Cordes : la place du bouton « Couper le son » est réservée, pour que rien ne bouge */
-.muet{display:grid;place-items:center;width:54px;padding:0;color:var(--creme);background:#000;border:2px solid var(--creme);cursor:pointer;visibility:hidden;order:-1;transition:background .25s,color .25s}
-.muet svg{width:26px;height:26px}.muet:hover{background:var(--creme);color:#000}.son.actif~.muet{visibility:visible}
-@media(max-width:780px){.muet{order:0}.actions{max-width:320px}}
+/* Cordes : les deux textes occupent la même place, pour que le bouton garde sa largeur */
+.son{display:inline-grid}.son span{grid-area:1/1}.son span+span,.son.actif span:first-child{visibility:hidden}.son.actif span+span{visibility:visible}
+.visite{font:inherit;font-weight:600;color:var(--jaune);background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 8px}
 h1{display:grid;align-content:center}
