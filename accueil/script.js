@@ -91,20 +91,21 @@ const calme = matchMedia('(prefers-reduced-motion: reduce)');
   new ResizeObserver(maj).observe(piste);
 }
 {
-  // Titre : toujours aussi gros que l'écran le permet. Le bouton des phrases sert seulement à la démonstration.
-  const h1 = q('h1'), lignes = qa('h1 .l>span'), bouton = q('.phrase');
-  const phrases = [['Ça va', 'jazzer'], ['Ça joue', 'fort'], ['Nés pour', 'jouer'], ['On joue', 'pour vrai'], ['Toute', 'une gang'], ['LC', 'Jazz Pop']];
-  let n = 0;
+  // Titre : une autre phrase à chaque visite, aussi grosse que l'écran le permet
+  const h1 = q('h1'), lignes = qa('h1 .l>span');
+  const phrases = [['Ça va', 'jazzer'], ['Montez', 'le son'], ['Ça joue', 'fort'], ['Nés pour', 'jouer'], ['On joue', 'pour vrai'], ['Toute', 'une gang'], ['LC', 'Jazz Pop']];
+  // On suit la liste à partir de la dernière phrase vue ; sans mémoire du navigateur, on tire au hasard
+  let n = Math.floor(Math.random() * phrases.length);
+  try {
+    const vue = localStorage.getItem('phrase');
+    if (vue !== null) n = (Number(vue) + 1) % phrases.length || 0;
+    localStorage.setItem('phrase', n);
+  } catch {}
+  lignes.forEach((l, i) => { l.textContent = phrases[n][i]; });
   const ajuster = () => {
     h1.style.fontSize = '';
     const t = parseFloat(getComputedStyle(h1).fontSize), large = Math.max(lignes[0].offsetWidth, lignes[1].offsetWidth + 0.3 * t);
     if (large > h1.clientWidth) h1.style.fontSize = `${t * h1.clientWidth / large}px`;
   };
-  bouton.addEventListener('click', () => {
-    n = (n + 1) % phrases.length;
-    lignes.forEach((l, i) => { l.textContent = phrases[n][i]; l.style.animation = 'none'; l.offsetWidth; l.style.animation = ''; });
-    bouton.textContent = `Essayer une autre phrase (${n + 1} sur ${phrases.length})`;
-    ajuster();
-  });
   addEventListener('resize', ajuster); document.fonts.ready.then(ajuster); ajuster();
 }
