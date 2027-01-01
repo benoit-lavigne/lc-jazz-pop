@@ -1,0 +1,10 @@
+
+.intro{padding:48px var(--marge) 36px;background:#000}.intro h1{display:block;font-size:clamp(2.4rem,6vw,5.4rem);line-height:1.05;margin-bottom:14px}.intro p{font-size:1.25rem}
+.idee{background:#000;font-size:1.5rem;font-weight:600;padding:44px var(--marge) 18px}
+.affiche{background:#000;overflow:clip}.affiche h2{display:flex;justify-content:space-between;gap:20px;margin:0;padding:26px var(--marge);background:var(--creme);color:#000;font-size:clamp(2.2rem,6vw,6rem)}
+.affiche .rang{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,70px);padding:clamp(20px,2.6vw,44px) var(--marge)}
+.affiche .rang span:first-child{font-size:clamp(5rem,22vw,26rem);line-height:.84}.affiche .rang .c2{font-size:clamp(1.8rem,4.4vw,5rem);line-height:1.05;color:inherit;text-transform:none}
+.r1{background:var(--petrole);color:var(--creme)}.r2{background:var(--orange);color:#000}
+.phrase-prix{background:var(--nuit);padding:clamp(70px,10vw,150px) var(--marge);overflow:clip}.phrase-prix h2{font-size:clamp(2.7rem,11.4vw,13rem);line-height:1.04;text-wrap:initial}.phrase-prix .c2{color:var(--jaune)}.phrase-prix h2 span{white-space:nowrap}
+.phrase-prix p{font-size:clamp(1.25rem,2vw,1.75rem);max-width:44ch;line-height:1.4}.phrase-prix .note{margin-top:14px;font-size:1.125rem}
+@media(max-width:780px){.affiche .rang{grid-template-columns:minmax(0,1fr)}.affiche .rang span:first-child{font-size:30vw}}
