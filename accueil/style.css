@@ -58,7 +58,7 @@ h1{font-size:min(31vw,42svh);line-height:.84;align-self:center;pointer-events:no
 .actions{display:flex;flex-wrap:wrap;gap:14px;pointer-events:auto}
 .son{font:inherit;font-weight:600;color:var(--creme);background:#000;border:2px solid var(--creme);padding:11px 22px;cursor:pointer;transition:background .25s,color .25s}
 .son:hover{background:var(--creme);color:#000}
-.son[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#000}
+.son.actif{background:var(--orange);border-color:var(--orange);color:#000}
 .spectacles{background:#000;padding-inline:0;padding-bottom:0}
 .spectacles h2{padding-inline:var(--marge)}
 .spectacles .c2{color:var(--jaune)}
@@ -187,7 +187,6 @@ a,button,summary{touch-action:manipulation}
 .soutenir .actions{flex-direction:column;align-items:flex-start}}
 
 /* Haut de page */
-.phrase{font:inherit;font-weight:600;color:var(--jaune);background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 8px}
 .l1{padding-bottom:.2em;margin-bottom:-.14em}.l>span{width:max-content}.l2{padding-left:.3em}
 
 /* Agenda : l'instrument a sa propre colonne et sa propre couleur */
@@ -268,3 +267,9 @@ h1{font-size:min(28vw,36svh)}.l1{padding-top:.24em;margin-top:-.18em}
 @media(min-width:781px) and (max-width:1020px){.bandes summary{grid-template-columns:minmax(0,1fr) 90px 204px 54px}}
 @media(max-width:780px){.bandes summary>span{font-size:min(1.125rem,4.5vw)}}
 @media(max-width:350px){.bandes strong{font-size:10vw}}
+
+/* Cordes : la place du bouton « Couper le son » est réservée, pour que rien ne bouge */
+.muet{display:grid;place-items:center;width:54px;padding:0;color:var(--creme);background:#000;border:2px solid var(--creme);cursor:pointer;visibility:hidden;order:-1;transition:background .25s,color .25s}
+.muet svg{width:26px;height:26px}.muet:hover{background:var(--creme);color:#000}.son.actif~.muet{visibility:visible}
+@media(max-width:780px){.muet{order:0}.actions{max-width:320px}}
+h1{display:grid;align-content:center}

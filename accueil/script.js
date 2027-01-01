@@ -44,9 +44,10 @@ const calme = matchMedia('(prefers-reduced-motion: reduce)');
     image = bouge ? requestAnimationFrame(dessiner) : 0;
   };
   const pincer = (k, force) => {
-    if (calme.matches) return;
-    k.a = Math.min(30, 9 + force); k.t = performance.now();
-    if (!image) image = requestAnimationFrame(dessiner);
+    if (!calme.matches) {
+      k.a = Math.min(30, 9 + force); k.t = performance.now();
+      if (!image) image = requestAnimationFrame(dessiner);
+    }
     if (audio) {
       const o = audio.createOscillator(), g = audio.createGain(), n = audio.currentTime;
       o.type = 'triangle'; o.frequency.value = k.note;
@@ -66,10 +67,8 @@ const calme = matchMedia('(prefers-reduced-motion: reduce)');
   return gratter;
   };
   const grattes = [q('.hero'), q('.fin')].map(monter);
-  son.addEventListener('click', () => {
-    if (audio) { audio.close(); audio = null; } else { audio = new AudioContext(); grattes[0](); }
-    son.setAttribute('aria-pressed', !!audio); son.textContent = audio ? 'Couper le son' : 'Jouer des cordes';
-  });
+  son.addEventListener('click', () => { audio ??= new AudioContext(); son.classList.add('actif'); grattes[0](); });
+  q('.muet').addEventListener('click', () => { audio?.close(); audio = null; son.classList.remove('actif'); son.focus(); });
   setTimeout(grattes[0], 700);
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { grattes[1](); o.disconnect(); } }, { threshold: 0.3 }).observe(q('.fin'));
 }
@@ -103,12 +102,13 @@ const calme = matchMedia('(prefers-reduced-motion: reduce)');
   } catch {}
   lignes.forEach((l, i) => { l.textContent = phrases[n][i]; });
   const ajuster = () => {
-    h1.style.fontSize = '';
+    h1.style.fontSize = h1.style.minHeight = '';
+    h1.style.minHeight = `${h1.offsetHeight}px`; // même hauteur pour toutes les phrases
     const t = parseFloat(getComputedStyle(h1).fontSize), large = Math.max(lignes[0].offsetWidth, lignes[1].offsetWidth + 0.3 * t);
     if (large > h1.clientWidth) h1.style.fontSize = `${t * h1.clientWidth / large}px`;
   };
-  // Bouton réservé à la démonstration : à retirer du vrai site
-  q('.phrase').addEventListener('click', () => {
+  // Chaque fois qu'on joue des cordes, la phrase change
+  q('.son').addEventListener('click', () => {
     n = (n + 1) % phrases.length;
     try { localStorage.setItem('phrase', n); } catch {}
     lignes.forEach((l, i) => { l.textContent = phrases[n][i]; l.style.animation = 'none'; l.offsetWidth; l.style.animation = ''; });
