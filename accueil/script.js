@@ -107,5 +107,12 @@ const calme = matchMedia('(prefers-reduced-motion: reduce)');
     const t = parseFloat(getComputedStyle(h1).fontSize), large = Math.max(lignes[0].offsetWidth, lignes[1].offsetWidth + 0.3 * t);
     if (large > h1.clientWidth) h1.style.fontSize = `${t * h1.clientWidth / large}px`;
   };
+  // Bouton réservé à la démonstration : à retirer du vrai site
+  q('.phrase').addEventListener('click', () => {
+    n = (n + 1) % phrases.length;
+    try { localStorage.setItem('phrase', n); } catch {}
+    lignes.forEach((l, i) => { l.textContent = phrases[n][i]; l.style.animation = 'none'; l.offsetWidth; l.style.animation = ''; });
+    ajuster();
+  });
   addEventListener('resize', ajuster); document.fonts.ready.then(ajuster); ajuster();
 }
