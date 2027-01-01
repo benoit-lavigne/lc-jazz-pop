@@ -23,7 +23,7 @@ defs=re.sub(r'(fill|stroke)="(var[^"]+)"( stroke="var[^"]+")?',lambda m:f'style=
 corps=open('corps.html').read()
 nb='\u00a0'
 corps=re.sub(r'(?<=[^\s>]) ([:?!»$])',nb+r'\1',corps).replace('« ','«'+nb)
-corps=re.sub(r'(\d) (avril|mai|mars)',r'\1'+nb+r'\2',corps)
+corps=re.sub(r'(\d) (avril|mai|mars|novembre|décembre)',r'\1'+nb+r'\2',corps)
 ico="data:image/svg+xml,"+__import__('urllib.parse').parse.quote('<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 1180 1210 1210"><rect x="70" y="1180" width="1210" height="1210" fill="#000"/>'+out['sax'].replace(J,'#fbbf49').replace('stroke-width="24"','stroke-width="60"')+'</svg>')
 open('index.html','w').write(f'''<!DOCTYPE html>
 <html lang="fr-CA"><head><meta charset="utf-8">

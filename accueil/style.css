@@ -254,3 +254,10 @@ a,button,summary{touch-action:manipulation}
 @media(max-width:780px){.mosaique{grid-template-rows:380px 250px auto}}
 h1{font-size:min(28vw,36svh)}.l1{padding-top:.24em;margin-top:-.18em}
 .palmares li:hover i{transform:rotate(3.5deg)}
+
+/* Spectacles déjà joués : bandes plus basses */
+.spectacles h3{padding:clamp(48px,6vw,84px) var(--marge) clamp(24px,3vw,40px);font-size:clamp(1.9rem,4.4vw,4.2rem)}.spectacles h3 span{display:inline-block}
+.passes details:nth-child(1){background:var(--nuit);color:var(--creme);--i:var(--jaune)}.passes details:nth-child(2){background:var(--creme);color:#000;--i:var(--orange)}
+.passes summary{min-height:clamp(112px,11vw,150px);padding-block:12px}.passes strong{font-size:clamp(2rem,4.4vw,4.4rem)}.passes i{height:clamp(92px,9vw,120px)}
+.bandes details ul{display:grid;gap:10px}.bandes details b{display:block}
+.passes strong{line-height:1.08}
