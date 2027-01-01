@@ -261,3 +261,10 @@ h1{font-size:min(28vw,36svh)}.l1{padding-top:.24em;margin-top:-.18em}
 .passes summary{min-height:clamp(112px,11vw,150px);padding-block:12px}.passes strong{font-size:clamp(2rem,4.4vw,4.4rem)}.passes i{height:clamp(92px,9vw,120px)}
 .bandes details ul{display:grid;gap:10px}.bandes details b{display:block}
 .passes strong{line-height:1.08}
+
+/* Dates de l'agenda : toujours sur une seule ligne */
+.bandes summary>span{white-space:nowrap}
+@media(min-width:1021px){.bandes summary{grid-template-columns:minmax(0,1fr) clamp(90px,14vw,210px) 226px 74px}}
+@media(min-width:781px) and (max-width:1020px){.bandes summary{grid-template-columns:minmax(0,1fr) 90px 204px 54px}}
+@media(max-width:780px){.bandes summary>span{font-size:min(1.125rem,4.5vw)}}
+@media(max-width:350px){.bandes strong{font-size:10vw}}
