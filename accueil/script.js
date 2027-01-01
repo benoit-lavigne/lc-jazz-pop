@@ -4,7 +4,7 @@ const calme = matchMedia('(prefers-reduced-motion: reduce)');
   const vues = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('vu'); vues.unobserve(e.target); }
   }), { threshold: 0.2 });
-  qa('.ligne,.chiffres li,.bandes details,.mosaique li,.portee,.soutenir>svg,.geant').forEach((e) => vues.observe(e));
+  qa('.ligne,.apropos li,.bandes details,.mosaique li,.palmares li,.soutenir>svg,.geant').forEach((e) => vues.observe(e));
   const bouton = q('.btn-menu'), ouvrir = (o) => bouton.setAttribute('aria-expanded', o);
   bouton.addEventListener('click', () => ouvrir(bouton.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('click', (e) => { if (!e.target.closest('nav') || e.target.closest('#menu a')) ouvrir(false); });
@@ -89,4 +89,22 @@ const calme = matchMedia('(prefers-reduced-motion: reduce)');
     maj(); statut.textContent = `Témoignage ${Math.round(piste.scrollLeft / pas()) + 1} sur ${cartes.length}`;
   }, 150); });
   new ResizeObserver(maj).observe(piste);
+}
+{
+  // Titre : toujours aussi gros que l'écran le permet. Le bouton des phrases sert seulement à la démonstration.
+  const h1 = q('h1'), lignes = qa('h1 .l>span'), bouton = q('.phrase');
+  const phrases = [['Ça va', 'jazzer'], ['Ça joue', 'fort'], ['Nés pour', 'jouer'], ['On joue', 'pour vrai'], ['Toute', 'une gang'], ['LC', 'Jazz Pop']];
+  let n = 0;
+  const ajuster = () => {
+    h1.style.fontSize = '';
+    const t = parseFloat(getComputedStyle(h1).fontSize), large = Math.max(lignes[0].offsetWidth, lignes[1].offsetWidth + 0.3 * t);
+    if (large > h1.clientWidth) h1.style.fontSize = `${t * h1.clientWidth / large}px`;
+  };
+  bouton.addEventListener('click', () => {
+    n = (n + 1) % phrases.length;
+    lignes.forEach((l, i) => { l.textContent = phrases[n][i]; l.style.animation = 'none'; l.offsetWidth; l.style.animation = ''; });
+    bouton.textContent = `Essayer une autre phrase (${n + 1} sur ${phrases.length})`;
+    ajuster();
+  });
+  addEventListener('resize', ajuster); document.fonts.ready.then(ajuster); ajuster();
 }
