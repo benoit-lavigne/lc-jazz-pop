@@ -1,17 +1,10 @@
-# Modèle de site web
+# LC Jazz Pop
 
-Point de départ pour chaque nouveau site, simple ou WordPress. Les règles de `CLAUDE.md` se chargent quand Claude Code travaille dans ce dossier.
+Site du comité de parents du programme Jazz Pop de l'école secondaire Le Carrefour, à Varennes. Projet à approuver par l'école avant la mise en ligne.
 
-## Commencer un site
-1. Sur la page GitHub de ce dépôt, cliquer sur « Use this template » pour créer le dépôt du nouveau site (un dépôt par site).
-2. L'ouvrir dans Claude Code.
-3. Écrire : « Je veux un site pour… »
+- `logo/` : logo officiel (instruments blancs pour fond foncé, noirs pour fond pâle).
+- `demo/` : page d'accueil de démonstration. Modifier `corps.html`, `style.css` ou `script.js`, puis assembler :
+  `cd demo && python3 assembler.py ../logo/LogoFondTransparent_InstrumentsNoirs.svg`
+- `theme/` : à venir, thème WordPress par blocs.
 
-## Skills inclus
-| Skill | Rôle | Source (version copiée) | Licence |
-| --- | --- | --- | --- |
-| `frontend-design` | Donner à chaque site un style qui lui est propre | anthropics/skills (719bc4d) | Apache 2.0 |
-| `web-design-guidelines` | Vérifier l'accessibilité, les formulaires et la vitesse avant de livrer | vercel-labs/agent-skills (18e8440) | MIT |
-| `wordpress-router`, `wp-project-triage`, `wp-block-themes`, `wp-patterns`, `wp-playground`, `blueprint` | Créer un thème WordPress modifiable par l'organisme et l'essayer sans hébergement | WordPress/agent-skills (e6d9f2b) | GPL 2.0 ou plus récente |
-
-Seule modification : dans les skills WordPress, les chemins `skills/…` sont devenus `.claude/skills/…`.
+Titres et textes : police Archivo (licence libre OFL).
