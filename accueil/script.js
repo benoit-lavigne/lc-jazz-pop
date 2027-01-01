@@ -4,7 +4,7 @@ const calme = matchMedia('(prefers-reduced-motion: reduce)');
   const vues = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('vu'); vues.unobserve(e.target); }
   }), { threshold: 0.2 });
-  qa('.ligne,.apropos li,.bandes details,.mosaique li,.palmares li,.soutenir>svg,.geant').forEach((e) => vues.observe(e));
+  qa('.ligne,.apropos li,.bandes details,.mosaique li,.pochette,.soutenir>svg,.geant').forEach((e) => vues.observe(e));
   const bouton = q('.btn-menu'), ouvrir = (o) => bouton.setAttribute('aria-expanded', o);
   bouton.addEventListener('click', () => ouvrir(bouton.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('click', (e) => { if (!e.target.closest('nav') || e.target.closest('#menu a')) ouvrir(false); });
@@ -118,4 +118,10 @@ const calme = matchMedia('(prefers-reduced-motion: reduce)');
   // Bouton réservé à la démonstration : refait l'arrivée sur la page. À retirer du vrai site.
   q('.visite').addEventListener('click', () => { changer(); rejouer(q('.trace')); document.dispatchEvent(new Event('visite')); });
   addEventListener('resize', ajuster); document.fonts.ready.then(ajuster); ajuster();
+}
+{
+  // Palmarès : une année à la fois, la plus récente d'abord
+  const ans = qa('.annees button'), montrer = (b) => ans.forEach((a) => { a.setAttribute('aria-pressed', a === b); q('#' + a.getAttribute('aria-controls')).hidden = a !== b; });
+  ans.forEach((b) => b.addEventListener('click', () => montrer(b)));
+  montrer(ans[0]);
 }
